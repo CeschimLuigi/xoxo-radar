@@ -550,7 +550,7 @@ const XOXOApp = () => {
   };
 
   return (
-    <div className="min-h-screen min-w-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+    <div className="min-h-screen min-w-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
       <style>{`
         @keyframes pulse-glow {
           0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
@@ -583,9 +583,9 @@ const XOXOApp = () => {
       `}</style>
 
       {/* Name Prompt Modal */}
-      {showNamePrompt && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[10000] flex items-center justify-center p-4">
-          <div className="bg-gradient-to-br from-slate-900 to-purple-900 rounded-3xl border border-purple-500/30 p-8 max-w-md w-full shadow-2xl">
+        {showNamePrompt && (
+         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-10000 flex items-center justify-center p-4">
+           <div className="bg-linear-to-br from-slate-900 to-purple-900 rounded-3xl border border-purple-500/30 p-8 max-w-md w-full shadow-2xl">
             <div className="text-center mb-6">
               <div className="text-5xl mb-4">👋</div>
               <h2 className="text-2xl font-bold mb-2">Bem-vindo ao XOXO!</h2>
@@ -613,7 +613,7 @@ const XOXOApp = () => {
                 }
               }}
               disabled={userName.trim().length < 2}
-              className="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl font-bold shadow-lg shadow-purple-500/50 hover:shadow-xl hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3 bg-linear-to-r from-purple-500 to-pink-500 rounded-xl font-bold shadow-lg shadow-purple-500/50 hover:shadow-xl hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Entrar no Radar 🎯
             </button>
@@ -625,8 +625,8 @@ const XOXOApp = () => {
       )}
 
       {/* Loading Screen */}
-      {loading && (
-        <div className="fixed inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 z-[9999] flex items-center justify-center">
+        {loading && (
+         <div className="fixed inset-0 bg-linear-to-br from-slate-900 via-purple-900 to-slate-900 z-9999 flex items-center justify-center">
           <div className="text-center">
             <Loader className="w-16 h-16 text-purple-500 animate-spin mx-auto mb-4" />
             <div className="text-xl font-bold">Carregando hotspots...</div>
@@ -636,10 +636,10 @@ const XOXOApp = () => {
       )}
 
       {/* Header */}
-      <div className="bg-black/40 backdrop-blur-lg border-b border-white/10 p-4">
+       <div className="bg-black/40 backdrop-blur-lg border-b border-white/10 p-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="text-3xl font-black bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
+             <div className="text-3xl font-black bg-linear-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
               XOXO
             </div>
             <div className="hidden sm:block text-xs text-purple-300">
@@ -652,7 +652,7 @@ const XOXOApp = () => {
               onClick={() => setShowFriends(!showFriends)}
               className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all ${
                 showFriends 
-                  ? 'bg-gradient-to-r from-pink-500 to-purple-500 shadow-lg shadow-pink-500/50' 
+                   ? 'bg-linear-to-r from-pink-500 to-purple-500 shadow-lg shadow-pink-500/50' 
                   : 'bg-white/10 hover:bg-white/20'
               }`}
             >
@@ -671,7 +671,7 @@ const XOXOApp = () => {
               }}
               className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all ${
                 showAddForm 
-                  ? 'bg-gradient-to-r from-green-500 to-emerald-500 shadow-lg shadow-green-500/50' 
+                   ? 'bg-linear-to-r from-green-500 to-emerald-500 shadow-lg shadow-green-500/50' 
                   : 'bg-white/10 hover:bg-white/20'
               }`}
             >
@@ -683,13 +683,13 @@ const XOXOApp = () => {
       </div>
 
       {/* Vibe Filters */}
-      <div className="p-4 bg-black/20 backdrop-blur-sm border-b border-white/5">
+       <div className="p-4 bg-black/20 backdrop-blur-sm border-b border-white/5">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-2 mb-2">
             <Filter size={16} className="text-purple-400" />
             <span className="text-sm text-purple-300">Filtrar por vibe</span>
           </div>
-          <div className="flex gap-2 overflow-x-auto pb-2">
+          <div className="flex gap-3 pl-0.5 overflow-x-auto pb-2">
             {vibes.map(vibe => {
               const Icon = vibe.icon;
               return (
@@ -714,123 +714,24 @@ const XOXOApp = () => {
       <div className="flex flex-col lg:flex-row max-w-7xl mx-auto p-4 gap-4">
         {/* Map Area */}
         <div className="flex-1">
-          <div className="bg-gradient-to-br from-purple-900/50 to-slate-900/50 rounded-3xl border border-white/10 p-6 backdrop-blur-sm">
+           <div className="bg-linear-to-br from-purple-900/50 to-slate-900/50 rounded-3xl border border-white/10 p-6 backdrop-blur-sm">
             <div 
               ref={mapRef}
-              className="w-full aspect-square max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-2xl"
-              style={{ height: '600px', maxHeight: '80vh' }}
+              className="w-full rounded-2xl overflow-hidden shadow-2xl"
+              style={{ 
+                height: '500px',
+                maxHeight: '70vh',
+              }}
             />
             <div className="text-center text-xs text-purple-400 mt-2 flex items-center justify-center gap-2">
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
               📍 São Paulo • Tempo Real • {hotspotsList.length} hotspots
             </div>
           </div>
-        </div>
 
-        {/* Info Panel */}
-        <div className="lg:w-96 space-y-4">
-          {/* Existing Info Panel */}
-          <div className="bg-gradient-to-br from-slate-900/80 to-purple-900/50 rounded-3xl border border-white/10 p-6 backdrop-blur-sm sticky top-4">
-            {selectedHotspot ? (
-              <div className="space-y-4">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="text-2xl font-bold flex items-center gap-2">
-                      <span className="text-3xl">{selectedHotspot.emoji}</span>
-                      {selectedHotspot.name}
-                    </h3>
-                    <p className="text-sm text-purple-300 mt-1">{selectedHotspot.description}</p>
-                    <p className="text-xs text-purple-400 mt-2">
-                      Adicionado por: <span className="font-semibold">{selectedHotspot.addedBy || 'Anônimo'}</span>
-                    </p>
-                  </div>
-                  <button 
-                    onClick={() => setSelectedHotspot(null)}
-                    className="text-white/50 hover:text-white"
-                  >
-                    ✕
-                  </button>
-                </div>
-
-                {/* Harmony Score */}
-                <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-purple-300">Harmonia com você</span>
-                    <span className="text-2xl font-bold bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
-                      {selectedHotspot.harmony}%
-                    </span>
-                  </div>
-                  <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-pink-500 to-purple-500 transition-all duration-500"
-                      style={{ width: `${selectedHotspot.harmony}%` }}
-                    />
-                  </div>
-                </div>
-
-                {/* Stats */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-                    <div className="flex items-center gap-2 text-orange-400 mb-1">
-                      <Flame size={16} />
-                      <span className="text-xs">Intensidade</span>
-                    </div>
-                    <div className="text-2xl font-bold">{selectedHotspot.intensity}%</div>
-                  </div>
-                  <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-                    <div className="flex items-center gap-2 text-blue-400 mb-1">
-                      <Users size={16} />
-                      <span className="text-xs">Pessoas</span>
-                    </div>
-                    <div className="text-2xl font-bold">{selectedHotspot.people}</div>
-                  </div>
-                </div>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2">
-                  {selectedHotspot.tags.map((tag, i) => (
-                    <span key={i} className="px-3 py-1 bg-white/10 rounded-full text-xs font-medium border border-white/20">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Friends */}
-                {selectedHotspot.friends.length > 0 && (
-                  <div className="bg-pink-500/10 rounded-xl p-4 border border-pink-500/20">
-                    <div className="flex items-center gap-2 text-pink-400 mb-2">
-                      <Heart size={16} />
-                      <span className="text-sm font-medium">Amigos aqui</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedHotspot.friends.map((friend, i) => (
-                        <span key={i} className="px-3 py-1 bg-pink-500/20 rounded-full text-xs">
-                          {friend}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Action Button */}
-                <button className="w-full py-4 bg-gradient-to-r from-pink-500 to-purple-500 rounded-xl font-bold text-lg shadow-lg shadow-pink-500/50 hover:shadow-xl hover:scale-105 transition-all">
-                  Vou nessa! 🎉
-                </button>
-              </div>
-            ) : (
-              <div className="text-center py-12">
-                <MapPin size={48} className="mx-auto text-purple-400 mb-4 opacity-50" />
-                <p className="text-purple-300">Clique em um hotspot no mapa para ver os detalhes</p>
-                <p className="text-sm text-purple-400 mt-2">
-                  {filteredHotspots.length} lugares com a vibe perfeita pra você
-                </p>
-              </div>
-            )}
-          </div>
-
-          {/* Add Hotspot Form Panel */}
+          {/* Add Hotspot Form Panel (agora abaixo do mapa em todas as telas) */}
           {showAddForm && (
-            <div className="bg-gradient-to-br from-slate-900/80 to-emerald-900/50 rounded-3xl border border-emerald-500/30 p-6 backdrop-blur-sm">
+            <div className="mt-4 mb-18 sm:mb-4 bg-linear-to-br from-slate-900/80 to-emerald-900/50 rounded-3xl border border-emerald-500/30 p-6 backdrop-blur-sm">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-2xl font-bold flex items-center gap-2">
                   <MapPin className="text-emerald-400" size={28} />
@@ -846,7 +747,7 @@ const XOXOApp = () => {
 
               <div className="bg-emerald-500/10 rounded-xl p-4 border border-emerald-500/20 mb-4">
                 <div className="flex items-start gap-3">
-                  <AlertCircle className="text-emerald-400 flex-shrink-0 mt-0.5" size={20} />
+                  <AlertCircle className="text-emerald-400 shrink-0 mt-0.5" size={20} />
                   <div className="text-sm text-emerald-300">
                     <strong>Tempo Real Ativo!</strong>
                     <p className="text-xs text-emerald-400 mt-1">
@@ -909,7 +810,7 @@ const XOXOApp = () => {
                 </div>
 
                 {/* Coordenadas */}
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-sm text-purple-300 mb-2">Latitude</label>
                     <input
@@ -937,7 +838,7 @@ const XOXOApp = () => {
                 </div>
 
                 {/* Intensidade e Pessoas */}
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-sm text-purple-300 mb-2">
                       Intensidade: {newHotspot.intensity}%
@@ -970,7 +871,7 @@ const XOXOApp = () => {
                   <div className="text-xs text-purple-300 mb-2">Preview do Pin</div>
                   <div className="flex items-center gap-3">
                     <div 
-                      className={`w-14 h-14 rounded-full bg-gradient-to-br ${getVibeGradient(newHotspot.vibe)} flex items-center justify-center text-2xl border-2 border-white/30 shadow-lg`}
+                      className={`w-14 h-14 rounded-full bg-linear-to-br ${getVibeGradient(newHotspot.vibe)} flex items-center justify-center text-2xl border-2 border-white/30 shadow-lg`}
                     >
                       {newHotspot.emoji}
                     </div>
@@ -986,7 +887,7 @@ const XOXOApp = () => {
                 <button 
                   type="submit"
                   disabled={saving}
-                  className="w-full py-4 bg-gradient-to-r from-emerald-500 to-green-500 rounded-xl font-bold text-lg shadow-lg shadow-emerald-500/50 hover:shadow-xl hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-4 bg-linear-to-r from-emerald-500 to-green-500 rounded-xl font-bold text-lg shadow-lg shadow-emerald-500/50 hover:shadow-xl hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {saving ? (
                     <>
@@ -1003,35 +904,143 @@ const XOXOApp = () => {
             </div>
           )}
         </div>
+
+        {/* Info Panel */}
+        <div className="lg:w-96 space-y-4 pb-20 lg:pb-4">
+          {/* Existing Info Panel */}
+           <div className="bg-linear-to-br from-slate-900/80 to-purple-900/50 rounded-3xl border border-white/10 p-4 sm:p-6 backdrop-blur-sm lg:sticky lg:top-4">
+            {selectedHotspot ? (
+              <div className="space-y-4">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <h3 className="text-2xl font-bold flex items-center gap-2">
+                      <span className="text-3xl">{selectedHotspot.emoji}</span>
+                      {selectedHotspot.name}
+                    </h3>
+                    <p className="text-sm text-purple-300 mt-1">{selectedHotspot.description}</p>
+                    <p className="text-xs text-purple-400 mt-2">
+                      Adicionado por: <span className="font-semibold">{selectedHotspot.addedBy || 'Anônimo'}</span>
+                    </p>
+                  </div>
+                  <button 
+                    onClick={() => setSelectedHotspot(null)}
+                    className="text-white/50 hover:text-white"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                {/* Harmony Score */}
+                <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm text-purple-300">Harmonia com você</span>
+                    <span className="text-2xl font-bold bg-linear-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
+                      {selectedHotspot.harmony}%
+                    </span>
+                  </div>
+                  <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-linear-to-r from-pink-500 to-purple-500 transition-all duration-500"
+                      style={{ width: `${selectedHotspot.harmony}%` }}
+                    />
+                  </div>
+                </div>
+
+                {/* Stats */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-white/5 rounded-xl p-3 border border-white/10">
+                    <div className="flex items-center gap-2 text-orange-400 mb-1">
+                      <Flame size={16} />
+                      <span className="text-xs">Intensidade</span>
+                    </div>
+                    <div className="text-2xl font-bold">{selectedHotspot.intensity}%</div>
+                  </div>
+                  <div className="bg-white/5 rounded-xl p-3 border border-white/10">
+                    <div className="flex items-center gap-2 text-blue-400 mb-1">
+                      <Users size={16} />
+                      <span className="text-xs">Pessoas</span>
+                    </div>
+                    <div className="text-2xl font-bold">{selectedHotspot.people}</div>
+                  </div>
+                </div>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2">
+                  {selectedHotspot.tags.map((tag, i) => (
+                    <span key={i} className="px-3 py-1 bg-white/10 rounded-full text-xs font-medium border border-white/20">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Friends */}
+                {selectedHotspot.friends.length > 0 && (
+                  <div className="bg-pink-500/10 rounded-xl p-4 border border-pink-500/20">
+                    <div className="flex items-center gap-2 text-pink-400 mb-2">
+                      <Heart size={16} />
+                      <span className="text-sm font-medium">Amigos aqui</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedHotspot.friends.map((friend, i) => (
+                        <span key={i} className="px-3 py-1 bg-pink-500/20 rounded-full text-xs">
+                          {friend}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Action Button */}
+                <button className="w-full py-4 bg-linear-to-r from-pink-500 to-purple-500 rounded-xl font-bold text-lg shadow-lg shadow-pink-500/50 hover:shadow-xl hover:scale-105 transition-all">
+                  Vou nessa! 🎉
+                </button>
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <MapPin size={48} className="mx-auto text-purple-400 mb-4 opacity-50" />
+                <p className="text-purple-300">Clique em um hotspot no mapa para ver os detalhes</p>
+                <p className="text-sm text-purple-400 mt-2">
+                  {filteredHotspots.length} lugares com a vibe perfeita pra você
+                </p>
+              </div>
+            )}
+          </div>
+
+        </div>
       </div>
 
       {/* Bottom Stats Bar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-black/60 backdrop-blur-lg border-t border-white/10 p-3">
-        <div className="max-w-7xl mx-auto flex items-center justify-around text-center">
+      <div className="fixed bottom-0 left-0 right-0 bg-black/60 backdrop-blur-lg border-t border-white/10 p-2 sm:p-3">
+        <div className="max-w-7xl mx-auto grid grid-cols-4 gap-2 text-center">
           <div>
-            <div className="text-2xl font-bold bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
+            <div className="text-lg sm:text-2xl font-bold bg-linear-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
               {filteredHotspots.length}
             </div>
-            <div className="text-xs text-purple-300">Hotspots</div>
+            <div className="text-[10px] sm:text-xs text-purple-300">Hotspots</div>
           </div>
           <div>
-            <div className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
+            <div className="text-lg sm:text-2xl font-bold bg-linear-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
               {filteredHotspots.reduce((sum, h) => sum + h.people, 0)}
             </div>
-            <div className="text-xs text-purple-300">Pessoas</div>
+            <div className="text-[10px] sm:text-xs text-purple-300">Pessoas</div>
           </div>
           <div>
-            <div className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+            <div className="text-lg sm:text-2xl font-bold bg-linear-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
               {Math.round(filteredHotspots.reduce((sum, h) => sum + h.harmony, 0) / filteredHotspots.length)}%
             </div>
-            <div className="text-xs text-purple-300">Harmonia Média</div>
+            <div className="text-[10px] sm:text-xs text-purple-300 hidden sm:block">Harmonia</div>
+            <div className="text-[10px] sm:text-xs text-purple-300 sm:hidden">Score</div>
           </div>
           <div>
-            <div className="text-2xl font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent flex items-center justify-center gap-1">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              LIVE
+            <div className="text-lg sm:text-2xl font-bold bg-linear-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent flex items-center justify-center gap-1">
+              <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-500 rounded-full animate-pulse"></div>
+              <span className="hidden sm:inline">LIVE</span>
+              <span className="sm:hidden">●</span>
             </div>
-            <div className="text-xs text-purple-300">Tempo Real</div>
+            <div className="text-[10px] sm:text-xs text-purple-300">
+              <span className="hidden sm:inline">Tempo Real</span>
+              <span className="sm:hidden">Live</span>
+            </div>
           </div>
         </div>
       </div>
